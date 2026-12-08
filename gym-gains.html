@@ -1,298 +1,97 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>#001 - GYM GAINS</title>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-    <style>
-        html, body {
-            height: 100%;
-            margin: 0;
-            overflow-x: hidden;
-            background-color: #d7e3f4;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Press Start 2P', monospace;
-            background: repeating-linear-gradient(0deg, rgba(14, 23, 46, 0.06) 0px, rgba(14, 23, 46, 0.06) 1px, transparent 1px, transparent 4px),
-                    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 6px),
-                    linear-gradient(#f7fbff 0 0) 14% 18% / 8% 3% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 18% 14% / 6% 4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 22% 18% / 8% 3% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 18% 21% / 14% 3.8% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 68% 15% / 7% 3% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 72% 11% / 6% 4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 76% 15% / 7% 3% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 72% 18% / 13% 3.6% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 28% 66% / 7% 2.8% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 32% 62% / 5.5% 3.6% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 36% 66% / 7% 2.8% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 32% 69% / 12% 3.2% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 74% 78% / 8.5% 3.2% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 79% 74% / 6% 4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 84% 78% / 8.5% 3.2% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 79% 81% / 14.5% 3.9% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 10% 82% / 6.5% 2.4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 14% 79% / 5% 3.4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 18% 82% / 6.5% 2.4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 14% 85% / 11.5% 3% no-repeat,
-                    radial-gradient(circle at 20% 12%, rgba(255, 234, 130, 0.28) 0%, rgba(255, 234, 130, 0) 34%),
-                    radial-gradient(circle at 82% 6%, rgba(90, 180, 255, 0.26) 0%, rgba(90, 180, 255, 0) 36%),
-                    linear-gradient(145deg, #8fa6c8 0%, #b9cdec 48%, #92a8cb 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background: #fff8dc;
-            border: 6px solid #111;
-            border-radius: 12px;
-            box-shadow: 8px 8px #333;
-        }
-
-        .pokedex-header {
-            background: #c62828;
-            color: #fff;
-            padding: 10px;
-            font-size: 14px;
-            text-align: center;
-            border: 3px solid #000;
-            box-shadow: 0 2px #000;
-            margin-bottom: 20px;
-        }
-
-        .sprite {
-            display: block;
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 20px;
-            image-rendering: pixelated;
-        }
-
-        .entry-box {
-            background: #f1e8c5;
-            border: 3px solid #111;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .entry-box p {
-            margin-bottom: 16px;
-            font-size: 10px;
-            line-height: 1.6;
-        }
-
-        .blog-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            font-size: 8px;
-            color: #333;
-            background: #fff;
-            border: 2px solid #000;
-            padding: 10px;
-            margin-bottom: 20px;
-        }
-
-        .back-btn {
-            display: inline-block;
-            font-size: 10px;
-            background: #d32f2f;
-            color: #fff;
-            padding: 8px 12px;
-            border: 3px solid #111;
-            text-decoration: none;
-            box-shadow: 3px 3px #000;
-            transition: transform 0.2s;
-        }
-
-        .back-btn:hover {
-            transform: scale(1.05);
-            background: #b71c1c;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                margin: 20px;
-                padding: 10px;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>#001 - GYM GAINS | Blogdex</title>
+    <link rel="icon" href="image.webp" type="image/webp">
+    <script>
+        try {
+            if (localStorage.getItem("site-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
             }
-
-            .blog-meta {
-                flex-direction: column;
-                gap: 5px;
-            }
-        }
-
-        .theme-toggle {
-            position: fixed;
-            top: 14px;
-            right: 14px;
-            z-index: 2000;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 8px;
-            background: #fff8dc;
-            color: #111;
-            border: 3px solid #111;
-            box-shadow: 3px 3px #333;
-            padding: 8px 10px;
-            cursor: pointer;
-        }
-
-        .theme-toggle:hover {
-            transform: translateY(-1px);
-        }
-
-        body.dark-mode {
-            background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 4px),
-                    radial-gradient(circle at 18% 14%, rgba(0, 255, 200, 0.18) 0%, rgba(0, 255, 200, 0) 36%),
-                    radial-gradient(circle at 85% 0%, rgba(255, 74, 162, 0.22) 0%, rgba(255, 74, 162, 0) 38%),
-                    linear-gradient(145deg, #020617 0%, #0a1230 52%, #120a26 100%);
-            color: #e5e7eb;
-        }
-
-        body.dark-mode .container,
-        body.dark-mode .entry-box,
-        body.dark-mode .blog-meta {
-            background: #1f2937;
-            color: #e5e7eb;
-            border-color: #334155;
-            box-shadow: 6px 6px #020617;
-        }
-
-        body.dark-mode .pokedex-header {
-            background: #7f1d1d;
-            border-color: #020617;
-        }
-
-        body.dark-mode .back-btn {
-            background: #7f1d1d;
-            border-color: #020617;
-            box-shadow: 3px 3px #020617;
-            color: #e5e7eb;
-        }
-
-        body.dark-mode .back-btn:hover {
-            background: #991b1b;
-        }
-
-        body.dark-mode .theme-toggle {
-            background: #111827;
-            color: #e5e7eb;
-            border-color: #475569;
-            box-shadow: 3px 3px #020617;
-        }
-    </style>
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
 </head>
-
-<body>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">DARK MODE</button>
-
-    <div class="container">
-        <div class="pokedex-header">#001 - GYM GAINS</div>
-
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/protein.png" alt="Protein Icon"
-            class="sprite">
-
-        <div class="entry-box">
-            <p>So if you know me, You will also probably know that I am (not to brag) in pretty great shape. Heck, I literally got complimented by some of own college professors. And I'm a state level powerlifter</p>
-            <p>But believe it or not, I wasn't always this in fit. In fact, i was considerably worse.</p>
-            <p>In my earlier days, I was pretty chubby. Not to much, but enough to get bullied by most kids. Then I developed a love for playing football</p>
-            <p>Football was (and still partially is) a great passion of mine. I used to play everyday religiously with like many groups of friends. And of course, I slimmed down alot</p>
-            <p>In my 8th and 9th grade, I had a pretty decent slim body. I looked decent, I was atletic and I felt great. I never once thought about my physique or looks in a negative manner.</p>
-            <p>Then came lockdown, and well that was a truly insane experience. Now you might be thinking, "Oh so the free time in lockdown is when you started working out." NO!!</p>
-            <p>I was a couch potato. I barely moved all day and spent like 16h hrs on discord daily. I ate junk all day and I became very fat and lazy. I was the fattest I had ever been.</p>
-            <p>This didn't bother me at that time, mainly because of the lack of live social interaction with anyone. So I was content being highly unlike myself.</p>
-            <p>It's when I came back to school in 2022 when I truly realized how I let myself go. Everyone had either a glowup or got significantly taller. And me, well I had a massive glowdown and was very vertically challenged.</p>
-            <p>At first, I just blamed it on genetics and luck. But then it just felt miserable to even go out everyday and talk to my friends. I couldn't even play football properly as I became too fat. I hated myself so much.</p>
-            <p>Thats when I started researching about bodybuilding. I never liked bodybuilding before this but I wanted to look good by any means possible. So after an intensive research about exercises, nutrition, cutting, bulking etc, I decided to go to my apartment gym one random day and simply test the knowledge I had acquired.</p>
-            <p>If I'm being honest, I thought I would quit after the first day. I was never the kind to do something like this and I thought "Well might as well see what all the hype is about" and man, it changed me. I loved it so much. I was like, "Huh why did I put this off for so long its really fun" and I regularly since then.</p>
-            <p>I was new to this and what does every newbie lifter want? That's right, abs. They are seen as the golden indicator of fitness and appeal. And of course, I was caught up in this and wanted that abs beach body so bad. And what I did for this is a testament to my sheer committment and genuine stupidity all in one.</p>
-            <p>So for weight loss what you need is a calorie deficit. Calorie deficit is when you eat below your maintainance calories. So I know that's what I needed to do. Most people track their food, but I did not have time to do all that, I had to grind for NEET too for god's sake.</p>
-            <p>I did probably one of the most aggressive cuts anyone has EVER done. I played football at school, lifted weights for 2 hours and did all this with one meal a day plus some snacks to hit my protein goal. Yeah I was mentally insane, I know. I would never advise anyone to do what I did, it's nearly impossible to maintain, borderline suicidal and has chances to do way more harm than good to your body.</p>
-            <p>Now however, I did manage to pull it off. In some months I got abs, and I got a decentish body. I looked like a cut football player. And I became very light, I went from 70 kgs to 50 kgs at my lowest. Everything improved. My mood and my athletic ability. I went from not being able to even jog to one of the fastest in my grade.</p>
-            <p>Of course, I couldn't handle this much of a deficit for long time and essentially had to up my meals but by then I was content with my physique. School became much more easier to handle.</p>
-            <p>Then came college. Again me being the footyhead that I was decided to just continue with that. That went on for a while. But then it all changed soon.</p>
-            <p>So my college had a powerlifting team and they holding tryouts for newcomers to the team. Powerlifting is basically a sport where you have squats, bench press and deadlifts involved and they check your total weight lifted through that. And at that time, I didn't know that. Hell, I hadn't even used a barbell in my life upto that point. But well I have half a brain so I tried anyways just for the fun of it. And shockingly I was stronger than most of the people there even though I was at a much lesser body weight.</p>
-            <p>I got into the team and everything about my fitness goals changed from then. Instead of just being lean, I wanted to be strong aswell. I wanted to build muscle and fill out my frame and thats what I did. I trained with an emphasis on compound lifts, ate alot, did some general cardio and priortized my sleep alot. I got stronger and looked even better. I was still lean but I put on so much muscle, it was euphoric.</p>
-            <p>Since I was weighed less and was strong, I had a pretty good strength to weight ratio. I participated in a lower body weight catergory and did really well. I won medals in district and state and participated in various catergories like 59 kg sub-junior, 59 kg junior and even 59 kg masters. Our college team even won the overall championships several times.</p>
-            <p>I had a great coach who gave me some tremendous advice and I made amazing friends who supported me so much. It was truly one of the best experiences in my life and I am blessed for being part of the team.</p>
-            <p>Now that I'm a day scholar though, I don't think I will be able to continue powerlifting. But the lessons I learnt was surely valuable.</p>
-            <p>Coming back to training in my apartment gym after training in my college gym is that I became exponentially stronger to the point every weight in my apartment gym is basically warm up weight now. I cannot progress anymore.</p>
-            <p>I've been trying to think of solutions for this and the best thing I can probably do is calisthenics. It alligns with my goals of becoming stronger and staying lean at the same time. But well, fitness is a continuous learning journey after all so lets see.</p>
-            <p>I will end this massive worth of personal content by just listing out my personal prs for each lift as I don't know when and if I will ever be returning to powerlifting</p>
-            <p>Weight: 57.5 kg</p>
-            <p>Squat: 130 kg, Bench Press: 80 kg, Deadlift: 175 kg</p>
-        </div>
-
-        <div class="blog-meta">
-            <span>🗓️ June 12, 2025</span>
-            <span id="now-playing">🎵 Now Playing: Loading...</span>
-            <span>🏷️ Tags: gym, motivation, fitness</span>
-        </div>
-
-
-        <a href="blog.html" class="back-btn">← Return to Blogdex</a>
-    </div>
-    <script>
-        const username = "easw3r"; 
-        const apiKey = "b8ceb8a6de64edcbba90e86730f0efef"; 
-
-        async function fetchNowPlaying() {
-            const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${username}&api_key=${apiKey}&format=json&limit=1`;
-
-            try {
-                const res = await fetch(url);
-                const data = await res.json();
-                const track = data.recenttracks.track[0];
-                const song = `${track.name} - ${track.artist["#text"]}`;
-                const nowPlaying = track["@attr"]?.nowplaying === "true"
-                    ? `🎵 Now Playing: "${song}"`
-                    : `🎵 Last Played: "${song}"`;
-
-                document.getElementById("now-playing").textContent = nowPlaying;
-            } catch (err) {
-                document.getElementById("now-playing").textContent = "🎵 Unable to fetch song";
-            }
-        }
-
-        fetchNowPlaying();
-    </script>
-
-    <script>
-        (function () {
-            const themeKey = "site-theme";
-            const toggle = document.getElementById("theme-toggle");
-
-            function setToggleLabel(theme) {
-                toggle.textContent = theme === "dark" ? "LIGHT MODE" : "DARK MODE";
-            }
-
-            function applyTheme(theme) {
-                document.body.classList.toggle("dark-mode", theme === "dark");
-                setToggleLabel(theme);
-            }
-
-            const savedTheme = localStorage.getItem(themeKey);
-            const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-            const initialTheme = savedTheme || "dark";
-            applyTheme(initialTheme);
-
-            toggle.addEventListener("click", function () {
-                const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
-                localStorage.setItem(themeKey, nextTheme);
-                applyTheme(nextTheme);
-            });
-        })();
-    </script>
-
+<body class="page-entry">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header wrap">
+        <a class="wordmark" href="index.html" aria-label="Easwer home">
+            <img src="image.webp" width="38" height="38" alt="">
+            <span>EASWER</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="blog.html" aria-current="location">Blogdex</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>
+            <span class="pixel-icon icon-theme" aria-hidden="true"></span><span id="theme-label">Light mode</span>
+        </button>
+    </header>
+    <main class="wrap" id="main-content" tabindex="-1">
+        <article class="dex-device dex-device--reader">
+            <div class="dex-top">
+                <span class="dex-lens" aria-hidden="true"></span>
+                <span class="dex-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="dex-name">
+                    <p>Blogdex</p>
+                    <h1 class="pokedex-header">#001 - GYM GAINS</h1>
+                </div>
+            </div>
+            <div class="dex-reader">
+                <aside class="entry-sidebar" aria-label="Entry information">
+                    <div class="entry-sprite-screen"><img alt="Protein Icon" class="sprite" height="96" src="assets/protein.png" width="96"/></div>
+                    <div class="blog-meta">
+                        <span>🗓️ June 12, 2025</span>
+                        <span data-now-playing="" id="now-playing">🎵 Now Playing: Loading...</span>
+                        <span>🏷️ Tags: gym, motivation, fitness</span>
+                    </div>
+                </aside>
+                <div class="entry-box">
+                    <p>So if you know me, You will also probably know that I am (not to brag) in pretty great shape. Heck, I literally got complimented by some of own college professors. And I'm a state level powerlifter</p>
+                    <p>But believe it or not, I wasn't always this in fit. In fact, i was considerably worse.</p>
+                    <p>In my earlier days, I was pretty chubby. Not to much, but enough to get bullied by most kids. Then I developed a love for playing football</p>
+                    <p>Football was (and still partially is) a great passion of mine. I used to play everyday religiously with like many groups of friends. And of course, I slimmed down alot</p>
+                    <p>In my 8th and 9th grade, I had a pretty decent slim body. I looked decent, I was atletic and I felt great. I never once thought about my physique or looks in a negative manner.</p>
+                    <p>Then came lockdown, and well that was a truly insane experience. Now you might be thinking, "Oh so the free time in lockdown is when you started working out." NO!!</p>
+                    <p>I was a couch potato. I barely moved all day and spent like 16h hrs on discord daily. I ate junk all day and I became very fat and lazy. I was the fattest I had ever been.</p>
+                    <p>This didn't bother me at that time, mainly because of the lack of live social interaction with anyone. So I was content being highly unlike myself.</p>
+                    <p>It's when I came back to school in 2022 when I truly realized how I let myself go. Everyone had either a glowup or got significantly taller. And me, well I had a massive glowdown and was very vertically challenged.</p>
+                    <p>At first, I just blamed it on genetics and luck. But then it just felt miserable to even go out everyday and talk to my friends. I couldn't even play football properly as I became too fat. I hated myself so much.</p>
+                    <p>Thats when I started researching about bodybuilding. I never liked bodybuilding before this but I wanted to look good by any means possible. So after an intensive research about exercises, nutrition, cutting, bulking etc, I decided to go to my apartment gym one random day and simply test the knowledge I had acquired.</p>
+                    <p>If I'm being honest, I thought I would quit after the first day. I was never the kind to do something like this and I thought "Well might as well see what all the hype is about" and man, it changed me. I loved it so much. I was like, "Huh why did I put this off for so long its really fun" and I regularly since then.</p>
+                    <p>I was new to this and what does every newbie lifter want? That's right, abs. They are seen as the golden indicator of fitness and appeal. And of course, I was caught up in this and wanted that abs beach body so bad. And what I did for this is a testament to my sheer committment and genuine stupidity all in one.</p>
+                    <p>So for weight loss what you need is a calorie deficit. Calorie deficit is when you eat below your maintainance calories. So I know that's what I needed to do. Most people track their food, but I did not have time to do all that, I had to grind for NEET too for god's sake.</p>
+                    <p>I did probably one of the most aggressive cuts anyone has EVER done. I played football at school, lifted weights for 2 hours and did all this with one meal a day plus some snacks to hit my protein goal. Yeah I was mentally insane, I know. I would never advise anyone to do what I did, it's nearly impossible to maintain, borderline suicidal and has chances to do way more harm than good to your body.</p>
+                    <p>Now however, I did manage to pull it off. In some months I got abs, and I got a decentish body. I looked like a cut football player. And I became very light, I went from 70 kgs to 50 kgs at my lowest. Everything improved. My mood and my athletic ability. I went from not being able to even jog to one of the fastest in my grade.</p>
+                    <p>Of course, I couldn't handle this much of a deficit for long time and essentially had to up my meals but by then I was content with my physique. School became much more easier to handle.</p>
+                    <p>Then came college. Again me being the footyhead that I was decided to just continue with that. That went on for a while. But then it all changed soon.</p>
+                    <p>So my college had a powerlifting team and they holding tryouts for newcomers to the team. Powerlifting is basically a sport where you have squats, bench press and deadlifts involved and they check your total weight lifted through that. And at that time, I didn't know that. Hell, I hadn't even used a barbell in my life upto that point. But well I have half a brain so I tried anyways just for the fun of it. And shockingly I was stronger than most of the people there even though I was at a much lesser body weight.</p>
+                    <p>I got into the team and everything about my fitness goals changed from then. Instead of just being lean, I wanted to be strong aswell. I wanted to build muscle and fill out my frame and thats what I did. I trained with an emphasis on compound lifts, ate alot, did some general cardio and priortized my sleep alot. I got stronger and looked even better. I was still lean but I put on so much muscle, it was euphoric.</p>
+                    <p>Since I was weighed less and was strong, I had a pretty good strength to weight ratio. I participated in a lower body weight catergory and did really well. I won medals in district and state and participated in various catergories like 59 kg sub-junior, 59 kg junior and even 59 kg masters. Our college team even won the overall championships several times.</p>
+                    <p>I had a great coach who gave me some tremendous advice and I made amazing friends who supported me so much. It was truly one of the best experiences in my life and I am blessed for being part of the team.</p>
+                    <p>Now that I'm a day scholar though, I don't think I will be able to continue powerlifting. But the lessons I learnt was surely valuable.</p>
+                    <p>Coming back to training in my apartment gym after training in my college gym is that I became exponentially stronger to the point every weight in my apartment gym is basically warm up weight now. I cannot progress anymore.</p>
+                    <p>I've been trying to think of solutions for this and the best thing I can probably do is calisthenics. It alligns with my goals of becoming stronger and staying lean at the same time. But well, fitness is a continuous learning journey after all so lets see.</p>
+                    <p>I will end this massive worth of personal content by just listing out my personal prs for each lift as I don't know when and if I will ever be returning to powerlifting</p>
+                    <p>Weight: 57.5 kg</p>
+                    <p>Squat: 130 kg, Bench Press: 80 kg, Deadlift: 175 kg</p>
+                    <a class="back-btn" href="blog.html">← Return to Blogdex</a>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="site-footer wrap">
+        <nav class="footer-bar" aria-label="Amrita Town webring">
+            <a class="ring-home" href="https://amrita.town">amrita.town</a>
+            <a href="https://amrita.town/prev"><span aria-hidden="true">‹</span> prev</a>
+            <a href="https://amrita.town/random">random</a>
+            <a href="https://amrita.town/next">next <span aria-hidden="true">›</span></a>
+        </nav>
+    </footer>
 </body>
-
 </html>

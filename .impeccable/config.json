@@ -1,0 +1,17 @@
+{
+  "detector": {
+    "ignoreRules": [],
+    "ignoreFiles": [],
+    "ignoreValues": [
+      {
+        "rule": "side-tab",
+        "value": "*",
+        "files": [
+          "assets/site.css"
+        ],
+        "createdAt": "2026-12-08T10:52:46.565Z",
+        "reason": "Agent: the contact envelope uses two rotated borders to draw its flap, and the battle HUD uses an inset bevel to match the handheld game interface. Neither is a side-tab accent."
+      }
+    ]
+  }
+}

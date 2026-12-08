@@ -1,278 +1,78 @@
 <!DOCTYPE html>
 <html lang="en">
-
 <head>
-    <meta charset="UTF-8" />
-    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
-    <title>#003 - COMICS ADDICT</title>
-    <link href="https://fonts.googleapis.com/css2?family=Press+Start+2P&display=swap" rel="stylesheet" />
-    <style>
-        html,
-        body {
-            height: 100%;
-            margin: 0;
-            overflow-x: hidden;
-            background-color: #d7e3f4;
-        }
-
-        body {
-            margin: 0;
-            font-family: 'Press Start 2P', monospace;
-            background: repeating-linear-gradient(0deg, rgba(14, 23, 46, 0.06) 0px, rgba(14, 23, 46, 0.06) 1px, transparent 1px, transparent 4px),
-                    repeating-linear-gradient(90deg, rgba(255, 255, 255, 0.05) 0px, rgba(255, 255, 255, 0.05) 1px, transparent 1px, transparent 6px),
-                    linear-gradient(#f7fbff 0 0) 14% 18% / 8% 3% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 18% 14% / 6% 4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 22% 18% / 8% 3% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 18% 21% / 14% 3.8% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 68% 15% / 7% 3% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 72% 11% / 6% 4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 76% 15% / 7% 3% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 72% 18% / 13% 3.6% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 28% 66% / 7% 2.8% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 32% 62% / 5.5% 3.6% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 36% 66% / 7% 2.8% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 32% 69% / 12% 3.2% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 74% 78% / 8.5% 3.2% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 79% 74% / 6% 4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 84% 78% / 8.5% 3.2% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 79% 81% / 14.5% 3.9% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 10% 82% / 6.5% 2.4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 14% 79% / 5% 3.4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 18% 82% / 6.5% 2.4% no-repeat,
-                    linear-gradient(#f7fbff 0 0) 14% 85% / 11.5% 3% no-repeat,
-                    radial-gradient(circle at 20% 12%, rgba(255, 234, 130, 0.28) 0%, rgba(255, 234, 130, 0) 34%),
-                    radial-gradient(circle at 82% 6%, rgba(90, 180, 255, 0.26) 0%, rgba(90, 180, 255, 0) 36%),
-                    linear-gradient(145deg, #8fa6c8 0%, #b9cdec 48%, #92a8cb 100%);
-            display: flex;
-            flex-direction: column;
-            align-items: center;
-            min-height: 100vh;
-        }
-
-        .container {
-            max-width: 800px;
-            margin: 40px auto;
-            padding: 20px;
-            background: #fff8dc;
-            border: 6px solid #111;
-            border-radius: 12px;
-            box-shadow: 8px 8px #333;
-        }
-
-        .pokedex-header {
-            background: #6a1b9a;
-            color: #fff;
-            padding: 10px;
-            font-size: 14px;
-            text-align: center;
-            border: 3px solid #000;
-            box-shadow: 0 2px #000;
-            margin-bottom: 20px;
-        }
-
-        .sprite {
-            display: block;
-            width: 96px;
-            height: 96px;
-            margin: 0 auto 20px;
-            image-rendering: pixelated;
-        }
-
-        .entry-box {
-            background: #f1e8c5;
-            border: 3px solid #111;
-            padding: 20px;
-            margin-bottom: 20px;
-        }
-
-        .entry-box p {
-            margin-bottom: 16px;
-            font-size: 10px;
-            line-height: 1.6;
-        }
-
-        .blog-meta {
-            display: flex;
-            flex-wrap: wrap;
-            justify-content: space-between;
-            font-size: 8px;
-            color: #333;
-            background: #fff;
-            border: 2px solid #000;
-            padding: 10px;
-            margin-bottom: 20px;
-        }
-
-        .back-btn {
-            display: inline-block;
-            font-size: 10px;
-            background: #6a1b9a;
-            color: #fff;
-            padding: 8px 12px;
-            border: 3px solid #111;
-            text-decoration: none;
-            box-shadow: 3px 3px #000;
-            transition: transform 0.2s;
-        }
-
-        .back-btn:hover {
-            transform: scale(1.05);
-            background: #b71c1c;
-        }
-
-        @media (max-width: 600px) {
-            .container {
-                margin: 20px;
-                padding: 10px;
+    <meta charset="UTF-8">
+    <meta name="viewport" content="width=device-width, initial-scale=1">
+    <title>#003 - COMICS ADDICT | Blogdex</title>
+    <link rel="icon" href="image.webp" type="image/webp">
+    <script>
+        try {
+            if (localStorage.getItem("site-theme") === "light") {
+                document.documentElement.dataset.theme = "light";
             }
-
-            .blog-meta {
-                flex-direction: column;
-                gap: 5px;
-            }
-        }
-
-        .theme-toggle {
-            position: fixed;
-            top: 14px;
-            right: 14px;
-            z-index: 2000;
-            font-family: 'Press Start 2P', monospace;
-            font-size: 8px;
-            background: #fff8dc;
-            color: #111;
-            border: 3px solid #111;
-            box-shadow: 3px 3px #333;
-            padding: 8px 10px;
-            cursor: pointer;
-        }
-
-        .theme-toggle:hover {
-            transform: translateY(-1px);
-        }
-
-        body.dark-mode {
-            background: repeating-linear-gradient(0deg, rgba(255, 255, 255, 0.035) 0px, rgba(255, 255, 255, 0.035) 1px, transparent 1px, transparent 4px),
-                    radial-gradient(circle at 18% 14%, rgba(0, 255, 200, 0.18) 0%, rgba(0, 255, 200, 0) 36%),
-                    radial-gradient(circle at 85% 0%, rgba(255, 74, 162, 0.22) 0%, rgba(255, 74, 162, 0) 38%),
-                    linear-gradient(145deg, #020617 0%, #0a1230 52%, #120a26 100%);
-            color: #e5e7eb;
-        }
-
-        body.dark-mode .container,
-        body.dark-mode .entry-box,
-        body.dark-mode .blog-meta {
-            background: #1f2937;
-            color: #e5e7eb;
-            border-color: #334155;
-            box-shadow: 6px 6px #020617;
-        }
-
-        body.dark-mode .pokedex-header {
-            background: #581c87;
-            border-color: #020617;
-        }
-
-        body.dark-mode .back-btn {
-            background: #581c87;
-            border-color: #020617;
-            box-shadow: 3px 3px #020617;
-            color: #e5e7eb;
-        }
-
-        body.dark-mode .back-btn:hover {
-            background: #7f1d1d;
-        }
-
-        body.dark-mode .theme-toggle {
-            background: #111827;
-            color: #e5e7eb;
-            border-color: #475569;
-            box-shadow: 3px 3px #020617;
-        }
-    </style>
+        } catch {}
+    </script>
+    <link rel="stylesheet" href="assets/site.css">
+    <script src="assets/site.js" defer></script>
 </head>
-
-<body>
-    <button id="theme-toggle" class="theme-toggle" aria-label="Toggle dark mode">DARK MODE</button>
-
-    <div class="container">
-        <div class="pokedex-header">#003 - COMICS ADDICT</div>
-
-        <img src="https://raw.githubusercontent.com/PokeAPI/sprites/master/sprites/items/vs-recorder.png" alt="Comics Icon"
-            class="sprite">
-
-        <div class="entry-box">
-            <p>I've always been a huge movies and literature fan. I've seen and read countless movies and books of each and every genre. From action to thriller to horror to romance, all of it.</p>
-            <p>Of course like most kids, my fascination for these things came from cartoons. Cartoon Network, Pogo etc of course heavily influenced my tastes.</p>
-            <p>Though if I had to say what really kickstarted my particular fascination for comic books, it was my 6th birthday. One of the gifts I received was a CD with the entire Spider-man trilogy on it.</p>
-            <p>From there started my love for what I can confidently say is objectively the best comic book character of all time, Spider-man. And yes, I am still a big fan till now.</p>
-            <p>The Spider-man movies also made me gain interest for other superhero movies. And then of course as I grew up came the emergence of the Marvel Cinenamtic Universe, which put comic book superheroes in the limelight. It was a tremendous success and really invigorated an even deeper love for superheroes into the general public than what was already present.</p>
-            <p>And me being the massive comics nerd I am, I went online and started reading comic books. I read the entire line of Spider-man comics from The Amazing Fantasy #15 (debut comic) to The Amazing Spider-man ongoing series including the spin-off comics. To put this into perespective, I read nearly 5000 issues of Spider-man comics. Yeah, I love Spider-man, don't question it.</p>
-            <p>I started reading other superhero comic books too. I even read other brands like DC, Image etc.</p>
-            <p>It might seem kiddish what I'm saying, but comics genuinely contain some of the best pieces of fiction I have ever read. A combination of detailed stories and intricate artstyle along with the years of character history make it truly an enigmatic experience to read.</p>
-            <p>The characters of a particular existing brand in a shared universe also lead to a lot of entertaining interactions and crossover comics which are hype-worthy and fun.</p>
-        </div>
-
-        <div class="blog-meta">
-            <span>🗓️ June 11, 2025</span>
-            <span id="now-playing">🎵 Now Playing: Loading...</span>
-            <span>🏷️ Tags: literature, comics, superheroes</span>
-        </div>
-
-        <a href="blog.html" class="back-btn">← Return to Blogdex</a>
-    </div>
-    <script>
-        const username = "easw3r";
-        const apiKey = "b8ceb8a6de64edcbba90e86730f0efef";
-
-        async function fetchNowPlaying() {
-            const url = `https://ws.audioscrobbler.com/2.0/?method=user.getrecenttracks&user=${username}&api_key=${apiKey}&format=json&limit=1`;
-
-            try {
-                const res = await fetch(url);
-                const data = await res.json();
-                const track = data.recenttracks.track[0];
-                const song = `${track.name} - ${track.artist["#text"]}`;
-                const nowPlaying = track["@attr"]?.nowplaying === "true"
-                    ? `🎵 Now Playing: "${song}"`
-                    : `🎵 Last Played: "${song}"`;
-
-                document.getElementById("now-playing").textContent = nowPlaying;
-            } catch (err) {
-                document.getElementById("now-playing").textContent = "🎵 Unable to fetch song";
-            }
-        }
-
-        fetchNowPlaying();
-    </script>
-
-    <script>
-        (function () {
-            const themeKey = "site-theme";
-            const toggle = document.getElementById("theme-toggle");
-
-            function setToggleLabel(theme) {
-                toggle.textContent = theme === "dark" ? "LIGHT MODE" : "DARK MODE";
-            }
-
-            function applyTheme(theme) {
-                document.body.classList.toggle("dark-mode", theme === "dark");
-                setToggleLabel(theme);
-            }
-
-            const savedTheme = localStorage.getItem(themeKey);
-            const prefersDark = window.matchMedia && window.matchMedia("(prefers-color-scheme: dark)").matches;
-            const initialTheme = savedTheme || "dark";
-            applyTheme(initialTheme);
-
-            toggle.addEventListener("click", function () {
-                const nextTheme = document.body.classList.contains("dark-mode") ? "light" : "dark";
-                localStorage.setItem(themeKey, nextTheme);
-                applyTheme(nextTheme);
-            });
-        })();
-    </script>
+<body class="page-entry">
+    <a class="skip-link" href="#main-content">Skip to content</a>
+    <header class="site-header wrap">
+        <a class="wordmark" href="index.html" aria-label="Easwer home">
+            <img src="image.webp" width="38" height="38" alt="">
+            <span>EASWER</span>
+        </a>
+        <nav class="site-nav" aria-label="Main navigation">
+            <a href="about.html">About</a>
+            <a href="projects.html">Projects</a>
+            <a href="blog.html" aria-current="location">Blogdex</a>
+            <a href="contact.html">Contact</a>
+        </nav>
+        <button id="theme-toggle" class="theme-toggle" type="button" hidden>
+            <span class="pixel-icon icon-theme" aria-hidden="true"></span><span id="theme-label">Light mode</span>
+        </button>
+    </header>
+    <main class="wrap" id="main-content" tabindex="-1">
+        <article class="dex-device dex-device--reader">
+            <div class="dex-top">
+                <span class="dex-lens" aria-hidden="true"></span>
+                <span class="dex-lights" aria-hidden="true"><i></i><i></i><i></i></span>
+                <div class="dex-name">
+                    <p>Blogdex</p>
+                    <h1 class="pokedex-header">#003 - COMICS ADDICT</h1>
+                </div>
+            </div>
+            <div class="dex-reader">
+                <aside class="entry-sidebar" aria-label="Entry information">
+                    <div class="entry-sprite-screen"><img alt="Comics Icon" class="sprite" height="96" src="assets/vs-recorder.png" width="96"/></div>
+                    <div class="blog-meta">
+                        <span>🗓️ June 11, 2025</span>
+                        <span data-now-playing="" id="now-playing">🎵 Now Playing: Loading...</span>
+                        <span>🏷️ Tags: literature, comics, superheroes</span>
+                    </div>
+                </aside>
+                <div class="entry-box">
+                    <p>I've always been a huge movies and literature fan. I've seen and read countless movies and books of each and every genre. From action to thriller to horror to romance, all of it.</p>
+                    <p>Of course like most kids, my fascination for these things came from cartoons. Cartoon Network, Pogo etc of course heavily influenced my tastes.</p>
+                    <p>Though if I had to say what really kickstarted my particular fascination for comic books, it was my 6th birthday. One of the gifts I received was a CD with the entire Spider-man trilogy on it.</p>
+                    <p>From there started my love for what I can confidently say is objectively the best comic book character of all time, Spider-man. And yes, I am still a big fan till now.</p>
+                    <p>The Spider-man movies also made me gain interest for other superhero movies. And then of course as I grew up came the emergence of the Marvel Cinenamtic Universe, which put comic book superheroes in the limelight. It was a tremendous success and really invigorated an even deeper love for superheroes into the general public than what was already present.</p>
+                    <p>And me being the massive comics nerd I am, I went online and started reading comic books. I read the entire line of Spider-man comics from The Amazing Fantasy #15 (debut comic) to The Amazing Spider-man ongoing series including the spin-off comics. To put this into perespective, I read nearly 5000 issues of Spider-man comics. Yeah, I love Spider-man, don't question it.</p>
+                    <p>I started reading other superhero comic books too. I even read other brands like DC, Image etc.</p>
+                    <p>It might seem kiddish what I'm saying, but comics genuinely contain some of the best pieces of fiction I have ever read. A combination of detailed stories and intricate artstyle along with the years of character history make it truly an enigmatic experience to read.</p>
+                    <p>The characters of a particular existing brand in a shared universe also lead to a lot of entertaining interactions and crossover comics which are hype-worthy and fun.</p>
+                    <a class="back-btn" href="blog.html">← Return to Blogdex</a>
+                </div>
+            </div>
+        </article>
+    </main>
+    <footer class="site-footer wrap">
+        <nav class="footer-bar" aria-label="Amrita Town webring">
+            <a class="ring-home" href="https://amrita.town">amrita.town</a>
+            <a href="https://amrita.town/prev"><span aria-hidden="true">‹</span> prev</a>
+            <a href="https://amrita.town/random">random</a>
+            <a href="https://amrita.town/next">next <span aria-hidden="true">›</span></a>
+        </nav>
+    </footer>
 </body>
-
 </html>
